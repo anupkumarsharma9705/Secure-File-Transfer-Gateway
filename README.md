@@ -57,10 +57,10 @@ A full-stack secure file sharing platform built with **Java Spring Boot** and **
 - 👤 **User Profile Dashboard** — complete activity history
 
 ### Engineering Quality
-- ✅ **127 backend tests** across 18 classes, **90.1% line coverage** (684/759) and **76.6% branch coverage**; JaCoCo gate set at 80% line coverage
+- ✅ **127 backend tests** across 18 classes (0 skipped), **90.4% line coverage** (686/759) and **81.0% branch coverage** (149/184); JaCoCo gate set at 80% line coverage
 - ✅ **5 Pact consumer contract tests** and **12/12 Docker Compose smoke assertions**
 - ✅ **GitHub Actions CI** covers backend tests, contracts, integration tests, frontend lint/build, Docker image build + Trivy scan, compose smoke, and a quality gate
-- ⚠️ **0 frontend unit tests** and the 9 Testcontainers tests currently skip in CI — both are documented gaps, not hidden
+- ⚠️ **0 frontend unit tests** — the only documented testing gap. The 9 MySQL integration tests run in CI against the provisioned service; locally they use Testcontainers, or set `DB_URL` to an existing MySQL
 - 📄 See [PORTFOLIO.md](PORTFOLIO.md) for the evidence table, interview answers, and residual-risk register
 
 ---
@@ -469,7 +469,6 @@ File extensions are trivially spoofed (`malware.exe` renamed to `document.pdf`).
 
 - [ ] Refresh token strategy (15-min access + 7-day refresh)
 - [ ] Frontend unit tests (currently 0; backend has 127)
-- [ ] Fix the Testcontainers suite so the 9 integration tests run in GitHub Actions
 - [ ] API versioning (`/api/v1/`)
 - [ ] File encryption at rest
 - [ ] Distributed rate limiting (Redis) for multi-instance deployments

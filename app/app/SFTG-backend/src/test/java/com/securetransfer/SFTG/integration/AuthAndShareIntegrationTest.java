@@ -11,11 +11,11 @@ import com.securetransfer.SFTG.repository.SharedLinkRepository;
 import com.securetransfer.SFTG.repository.UserRepository;
 import com.securetransfer.SFTG.service.VirusTotalService;
 import com.securetransfer.SFTG.service.EmailService;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -26,9 +26,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -41,28 +40,42 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 
 /**
- * Full-stack integration tests against a real MySQL (Testcontainers).
+ * Full-stack integration tests against a real MySQL.
+ *
+ * <p>When {@code DB_URL} is set (CI), the provisioned MySQL service is used and
+ * Testcontainers is not touched. Otherwise a local MySQL container is started;
+ * if Docker is unavailable the test fails loudly instead of silently skipping.
  * VirusTotal and the email provider are mocked: they are external services,
  * and their own behavior is covered by VirusTotalService/EmailService unit
- * tests. Skipped automatically when Docker is unavailable.
+ * tests.
  */
-@Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
 class AuthAndShareIntegrationTest {
 
-    @Container
-    static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.0")
-            .withDatabaseName("SFTG")
-            .withUsername("test")
-            .withPassword("test");
+    static MySQLContainer<?> mysql;
 
     @DynamicPropertySource
     static void datasource(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", MYSQL::getJdbcUrl);
-        registry.add("spring.datasource.username", MYSQL::getUsername);
-        registry.add("spring.datasource.password", MYSQL::getPassword);
         registry.add("spring.jpa.hibernate.ddl-auto", () -> "create-drop");
+        if (System.getenv("DB_URL") != null) {
+            return; // CI-provided MySQL service; application-test.properties reads DB_URL
+        }
+        mysql = new MySQLContainer<>("mysql:8.0")
+                .withDatabaseName("SFTG_test")
+                .withUsername("test")
+                .withPassword("test");
+        mysql.start();
+        registry.add("spring.datasource.url", mysql::getJdbcUrl);
+        registry.add("spring.datasource.username", mysql::getUsername);
+        registry.add("spring.datasource.password", mysql::getPassword);
+    }
+
+    @AfterAll
+    static void stopContainer() {
+        if (mysql != null) {
+            mysql.stop();
+        }
     }
 
     @Autowired private TestRestTemplate rest;
@@ -71,8 +84,8 @@ class AuthAndShareIntegrationTest {
     @Autowired private SharedLinkRepository sharedLinkRepository;
     @Autowired private PasswordEncoder passwordEncoder;
 
-    @MockBean private EmailService emailService;
-    @MockBean private VirusTotalService virusTotalService;
+    @MockitoBean private EmailService emailService;
+    @MockitoBean private VirusTotalService virusTotalService;
 
     @Test
     void registrationVerificationAndLoginFlow() {

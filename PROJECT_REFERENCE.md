@@ -11,7 +11,7 @@ If it is not here, do not claim it.**
 |---|---|
 | Name | Secure File Transfer Gateway (SFTG) |
 | Repository | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway |
-| Stack | Java 21, Spring Boot 3.2, MySQL 8.0, React 19, Vite 8, Docker Compose, GitHub Actions |
+| Stack | Java 21, Spring Boot 3.4.11, MySQL 8.0, React 19, Vite 8, Docker Compose, GitHub Actions |
 | License | Educational / portfolio demonstration |
 | Last verified commit | `87a7775` (2026-11-22) |
 | Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/45012286704 |
@@ -35,7 +35,7 @@ If it is not here, do not claim it.**
 
 ### Sharing
 - **Generate link** → authenticated, UUID token, 1-hour expiry, 5-download limit, QR code in UI
-- **Public download** → `GET /api/share/download/{token}` — **requires valid JWT** (the recipient must be signed in), validates link active/not-expired/under-limit, increments download counter, writes `DownloadLog` (downloader email + timestamp), returns file
+- **Share download** → `GET /api/share/download/{token}` — **requires valid JWT** (the recipient must be signed in), validates link active/not-expired/under-limit, increments download counter, writes `DownloadLog` (downloader email + timestamp), returns file
 - **Audit** → every share download logged with downloader email and timestamp; login/logout also log IP + User-Agent
 
 ### Malware Scanning (Optional)
@@ -114,12 +114,11 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 ### Backend
 ```text
 Test methods:        127 across 18 test classes
-Result:              0 failures, 0 errors, 9 skipped
-Skipped:             9 (AuthAndShareIntegrationTest — Testcontainers needs Docker)
-Executed locally:    118
-Line coverage:       90.1% (684 / 759 lines)
-Branch coverage:     76.6% (141 / 184 branches)
-Coverage gate:       80% line (enforced in CI via JaCoCo CSV)
+Result:              0 failures, 0 errors, 0 skipped
+Executed locally:    127 (including 9 MySQL integration tests)
+Line coverage:       90.4% (686 / 759 lines)
+Branch coverage:     81.0% (149 / 184 branches)
+Coverage gate:       80% line (quality gate runs the full suite via JaCoCo CSV)
 Pact contract tests: 5 (AuthContractTest)
 Filter-chain tests:  3 (FilterChainRegistrationTest)
 Static analysis:     SpotBugs (Max effort, High threshold), PMD (errorprone), Checkstyle (Google style), OWASP Dependency Check (CVSS ≥ 7 fails, skipped without NVD_API_KEY)
@@ -155,13 +154,13 @@ Assertions cover:
 ### CI Pipeline (7 jobs on every `main` push)
 | Job | Command / Purpose |
 |---|---|
-| Backend Build & Test | `mvn -B clean verify` + SpotBugs + PMD + Checkstyle + OWASP (if key) + TruffleHog |
+| Backend Build & Test | `mvn -B clean verify -Dtest='!AuthAndShareIntegrationTest'` + SpotBugs + PMD + Checkstyle + OWASP (if key) + TruffleHog |
 | Backend Contract Tests | `mvn -B test -Dtest=AuthContractTest` |
-| Backend Integration Tests | `mvn -B verify -DskipUnitTests -DskipContractTests` (MySQL service) |
+| Backend Integration Tests | `mvn -B test -Dtest=AuthAndShareIntegrationTest` (MySQL service; guard fails unless 9 tests ran with 0 skipped) |
 | Frontend Build & Test | `npm ci && npm run lint && npm run build` |
 | Docker Build & Scan | Build both images + Trivy SARIF (HIGH/CRITICAL, non-blocking) |
 | Compose Smoke Test | `docker compose up --build -d --wait` + 12 assertions |
-| Quality Gate | Download JaCoCo CSV → fail if line coverage < 80% |
+| Quality Gate | Run the full 127-test suite against MySQL → fail if line coverage < 80% |
 
 ---
 
@@ -231,7 +230,7 @@ blacklisted_tokens      -- id, token, expires_at, blacklisted_at, blacklisted_by
 | Gap | Status |
 |---|---|
 | Frontend unit tests | 0 — only ESLint + build + smoke |
-| Testcontainers in CI | 9 tests skip (Docker detection issue in GH Actions) |
+| MySQL topology | Single node, no replication or failover |
 | HTTP latency benchmark | Not done — only in-process limiter measured |
 | Download counter race | Read-modify-write, no lock; concurrent downloads can exceed 5 |
 | JWT storage | `localStorage` (XSS risk); no HttpOnly cookie / CSRF protection |
@@ -250,11 +249,11 @@ blacklisted_tokens      -- id, token, expires_at, blacklisted_at, blacklisted_by
 
 ### Detailed (3 bullets)
 - Built a full-stack secure file-sharing service (Java 21, Spring Boot 3, React 19, MySQL 8, Docker Compose) with 12 REST endpoints: OTP registration, JWT auth with DB-backed token blacklisting, 100 MB uploads with Tika MIME detection, and share links that expire after 1 hour or 5 downloads with per-download audit logs.
-- Achieved 90.1% line coverage (684/759) across 127 backend tests in 18 classes, plus 5 Pact consumer contract tests and 12 Docker Compose smoke assertions; CI enforces an 80% JaCoCo gate and runs 7 jobs (tests, contracts, integration, lint/build, Docker+Trivy, smoke, quality gate) on every push.
+- Achieved 90.4% line coverage (686/759) across 127 backend tests in 18 classes, plus 5 Pact consumer contract tests and 12 Docker Compose smoke assertions; CI enforces an 80% JaCoCo gate and runs 7 jobs (tests, contracts, integration, lint/build, Docker+Trivy, smoke, quality gate) on every push.
 - Self-audited and fixed a security-filter double-registration bug that made every request consume two rate-limit tokens, cutting the effective login budget from 15 to ~8 per 15 minutes; made filter order deterministic (rate limit → JWT → auth) and added a 3-test regression suite proving single registration and correct order.
 
 ### Short (2 bullets)
-- Built a Spring Boot 3 + React 19 file-sharing service with JWT auth, MySQL-backed token revocation, optional VirusTotal scanning, and expiring share links; 127 backend tests, 90.1% line coverage, 5 Pact tests, 12 smoke assertions, 7-job CI.
+- Built a Spring Boot 3 + React 19 file-sharing service with JWT auth, MySQL-backed token revocation, optional VirusTotal scanning, and expiring share links; 127 backend tests, 90.4% line coverage, 5 Pact tests, 12 smoke assertions, 7-job CI.
 - Found and fixed a double servlet-filter registration that silently halved rate limits; added deterministic filter order and a regression test that fails if the bug returns.
 
 ---
@@ -268,7 +267,7 @@ blacklisted_tokens      -- id, token, expires_at, blacklisted_at, blacklisted_by
 5. **Open link as recipient** → download → show audit log entry
 6. **Hammer login endpoint** → show 429 with `X-RateLimit-*` headers
 7. **Open `/actuator/health/readiness`** → explain real DB connection check
-8. **Show CI page** → 7 green jobs, 90.1% coverage, 5 Pact, 12 smoke
+8. **Show CI page** → 7 green jobs, 90.4% coverage, 5 Pact, 12 smoke
 
 **If asked "what's not done?"** — recite the Known Gaps table above.
 
@@ -299,8 +298,8 @@ blacklisted_tokens      -- id, token, expires_at, blacklisted_at, blacklisted_by
 # Backend: tests + coverage
 cd app/app/SFTG-backend
 ./mvnw -B clean verify
-# → target/surefire-reports/*.xml (127 tests, 0 failures, 9 skipped)
-# → target/site/jacoco/jacoco.csv (90.1% line, 76.6% branch)
+# → target/surefire-reports/*.xml (127 tests, 0 failures, 0 skipped)
+# → target/site/jacoco/jacoco.csv (90.4% line, 81.0% branch)
 
 # Frontend: lint + build
 cd ../SFTG-frontend
@@ -333,7 +332,7 @@ docker compose up --build -d --wait
 | "HTTP p50/p95 measured" | False — only in-process limiter benchmarked |
 | "Redis failover tested" | False — no Redis; blacklist is MySQL |
 | "Frontend tested" | False — 0 unit tests |
-| "All integration tests pass in CI" | False — 9 Testcontainers tests skip |
+| "Database failover tested" | False - single-node MySQL, no replication or HA test |
 | "Production load tested" | False — only Compose smoke test |
 | "Pen-test certified" | False — no third-party assessment |
 | "20 dead components removed" | False — only 2 orphans existed |
@@ -355,7 +354,7 @@ docker compose up --build -d --wait
 ## Final Checklist Before Interview
 
 - [ ] Repo is public and CI badge shows green
-- [ ] You can run `./mvnw -B clean verify` locally and get 127 tests / 90.1%
+- [ ] You can run `./mvnw -B clean verify` locally and get 127 tests / 0 skips / 90.4%
 - [ ] You can run `npm run lint && npm run build` and get clean output
 - [ ] You can open `PORTFOLIO.md` and `PROJECT_REFERENCE.md` and explain any line
 - [ ] You can name the 7 CI jobs and what each does

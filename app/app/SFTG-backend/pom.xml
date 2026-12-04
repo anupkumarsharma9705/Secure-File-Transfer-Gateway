@@ -205,6 +205,11 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<argLine>@{argLine}</argLine>
+					<!-- docker-java defaults to API 1.32, which Docker 29+ rejects.
+					     1.40 is the oldest API accepted by Docker 29 and is supported by Docker 19.03+. -->
+					<systemPropertyVariables>
+						<api.version>1.40</api.version>
+					</systemPropertyVariables>
 				</configuration>
 			</plugin>
 			<plugin>

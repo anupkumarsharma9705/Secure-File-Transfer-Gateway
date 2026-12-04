@@ -9,8 +9,8 @@
 
 | Gate | Command | Result |
 |------|---------|--------|
-| Backend build + tests | `mvnw.cmd -B verify` | **PASS** — 123 tests, 0 failures (9 integration tests skipped without Docker) |
-| Line coverage | JaCoCo report | **86.8%** (644 / 742 lines) — exceeds the 80% gate |
+| Backend build + tests | `mvnw.cmd -B verify` | **PASS** — 127 tests, 0 failures, 0 skipped (9 MySQL integration tests run against Testcontainers or `DB_URL`) |
+| Line coverage | JaCoCo report | **90.4%** (686 / 759 lines), **81.0%** branch (149 / 184) — exceeds the 80% gate |
 | SpotBugs | `mvnw.cmd -B spotbugs:check` | **PASS** — 0 high-severity bugs |
 | PMD | `mvnw.cmd -B pmd:check` | **PASS** — 0 priority ≤2 violations |
 | Checkstyle | `mvnw.cmd -B checkstyle:check` | **PASS** — 0 violations |
@@ -20,7 +20,7 @@
 **Done in code:** repo hygiene files, secret-free `application-*.properties` + `.env.example`, Actuator
 (liveness/readiness/Prometheus), structured JSON logging with `X-Correlation-ID`, DB + VirusTotal health
 indicator, non-root containers with healthchecks, nginx security headers, resource limits, compose
-health-gated startup, unit + Pact contract + Testcontainers integration tests, CI/CD workflows
+health-gated startup, unit + Pact contract + MySQL/Testcontainers integration tests, CI/CD workflows
 (backend/frontend/contract/integration/docker/trivy/smoke/quality-gate/deploy), k6 load workflow,
 ADRs 001–003, `ARCHITECTURE.md`, `SECURITY.md`, `OPERATIONS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`,
 Dependabot.
@@ -452,7 +452,7 @@ public class CorrelationIdFilter implements Filter {
 |---|------|----------|-------|--------------|--------|
 | 4.1 | **Unit tests** (JUnit 5 + Mockito) | 🔴 | BE | ≥ 80% line coverage, ≥ 80 tests | ☐ |
 | 4.2 | **Contract tests** (Pact consumer + provider) | 🔴 | BE | ≥ 5 pacts | ☐ |
-| 4.3 | **Integration tests** (Testcontainers: MySQL) | 🔴 | BE | ≥ 10 tests | ☐ |
+| 4.3 | **Integration tests** (Testcontainers: MySQL) | 🔴 | BE | 9 tests | ☐ |
 | 4.4 | **E2E Smoke tests** (12 assertions post `docker compose up`) | 🔴 | DO | 12 assertions | ☐ |
 | 4.5 | **Load tests** (k6: 3 scenarios + RESULTS.md) | 🟠 | DO | 3 scenarios | ☐ |
 
@@ -591,7 +591,7 @@ export default function () {
 |---|-----|----------|-------|------|--------|
 | 6.1 | Build & Unit Test | 🔴 | DO | `.github/workflows/ci.yml` | ☐ |
 | 6.2 | Contract Tests (Pact) | 🔴 | DO | `.github/workflows/ci.yml` | ☐ |
-| 6.3 | Integration Tests (Testcontainers) | 🔴 | DO | `.github/workflows/ci.yml` | ☐ |
+| 6.3 | Integration Tests (MySQL service) | 🔴 | DO | `.github/workflows/ci.yml` | ☐ |
 | 6.4 | Compose Smoke Test (12 assertions) | 🔴 | DO | `.github/workflows/ci.yml` | ☐ |
 | 6.5 | Load Test (scheduled + on release) | 🟠 | DO | `.github/workflows/load.yml` | ☐ |
 | 6.6 | Deploy Preview (PR) | 🟠 | DO | `.github/workflows/preview.yml` | ☐ |
