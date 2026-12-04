@@ -452,7 +452,7 @@ public class CorrelationIdFilter implements Filter {
 |---|------|----------|-------|--------------|--------|
 | 4.1 | **Unit tests** (JUnit 5 + Mockito) | 🔴 | BE | ≥ 80% line coverage, ≥ 80 tests | ☐ |
 | 4.2 | **Contract tests** (Pact consumer + provider) | 🔴 | BE | ≥ 5 pacts | ☐ |
-| 4.3 | **Integration tests** (Testcontainers: MySQL) | 🔴 | BE | 9 tests | ☐ |
+| 4.3 | **Integration tests** (MySQL service or Testcontainers) | 🔴 | BE | 9 tests | ☐ |
 | 4.4 | **E2E Smoke tests** (12 assertions post `docker compose up`) | 🔴 | DO | 12 assertions | ☐ |
 | 4.5 | **Load tests** (k6: 3 scenarios + RESULTS.md) | 🟠 | DO | 3 scenarios | ☐ |
 
@@ -637,7 +637,7 @@ export default function () {
 | 9.2 | Unit test coverage ≥ 80% | ≥ 80% | ☐ |
 | 9.3 | Zero HIGH/CRITICAL CVEs | 0 | ☐ |
 | 9.4 | Load test p95 < 500ms | < 500ms | ☐ |
-| 9.5 | Smoke tests pass (11/11) | 11/11 | ☐ |
+| 9.5 | Smoke tests pass (12/12) | 12/12 | ☐ |
 | 9.6 | Live URL returns 200 | 200 OK | ☐ |
 | 9.7 | ADRs ≥ 3 documented | ≥ 3 | ☐ |
 | 9.8 | No secrets in repo/history | Clean | ☐ |
@@ -712,7 +712,7 @@ export default function () {
 
 ### Week 2: Testing & Observability
 - [ ] 4.1: Complete unit tests (≥ 80% coverage)
-- [ ] 4.3: Integration tests (Testcontainers, ≥ 10)
+- [ ] 4.3: Integration tests (MySQL service or Testcontainers, 9)
 - [ ] 4.2: Contract tests (Pact, ≥ 5)
 - [ ] 3.15: Micrometer/Prometheus metrics
 - [ ] 2.7-2.8: Actuator + custom health indicators

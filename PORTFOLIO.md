@@ -67,7 +67,7 @@ GET  /api/stats/global           GET  /api/stats/health
 | Filter-chain regression tests | **3** | `FilterChainRegistrationTest` |
 | Compose smoke assertions | **12/12** | `scripts/smoke-test.sh`, smoke job |
 | CI jobs on a `main` push | **7** | backend, contract, integration, frontend, Docker, smoke, quality gate |
-| Latest green CI run | [run 47270073415](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415), commit `1064744` | Full suite 127 tests, 0 skipped; all 7 jobs green |
+| Latest green CI run | [run 47271224853](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853), commit `d25d62a` | Full suite 127 tests, 0 skipped; all 7 jobs green |
 | Frontend unit tests | **0** (documented gap) | `package.json` has no test script |
 | Frontend production bundle | **613.35 kB** JS, **190.23 kB** gzip | `npm run build`, Vite warning over 500 kB |
 | In-process limiter cost | **62.27 ns/op** single-thread; **245.34 ns/op** under 4-thread same-key contention | [Benchmark method and raw output](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/blob/main/docs/benchmarks/README.md) |
@@ -442,7 +442,7 @@ method, raw output, and the exact `javac`/`java` commands. The harness is
 - Workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - Actions: [CI Pipeline](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/workflows/ci.yml)
 - Smoke script: [`scripts/smoke-test.sh`](scripts/smoke-test.sh) (12 assertions)
-- Current green run (127 tests, 0 skips): [run 47270073415](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415), commit `1064744`
+- Current green run (127 tests, 0 skips): [run 47271224853](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853), commit `d25d62a`
 - Green baseline before the self-audit changes: [run 44786420133](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/44786420133), commit `3ce09b5`
 
 The full suite was verified locally with a clean `mvn verify` on 2026-12-04:

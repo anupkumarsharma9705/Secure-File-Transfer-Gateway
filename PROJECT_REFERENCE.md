@@ -13,8 +13,8 @@ If it is not here, do not claim it.**
 | Repository | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway |
 | Stack | Java 21, Spring Boot 3.4.11, MySQL 8.0, React 19, Vite 8, Docker Compose, GitHub Actions |
 | License | Educational / portfolio demonstration |
-| Last verified commit | `1064744` (2026-12-04) |
-| Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415 |
+| Last verified commit | `d25d62a` (2026-12-04) |
+| Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853 |
 
 ---
 
@@ -343,6 +343,7 @@ docker compose up --build -d --wait
 
 | Commit | Date | Summary |
 |---|---|---|
+| `d25d62a` | 2026-12-04 | Record the green 127-test CI run in portfolio docs |
 | `1064744` | 2026-12-04 | Run the 9 MySQL integration tests in CI; full suite 127/0 skipped; refresh coverage and docs |
 | `87a7775` | 2026-11-22 | Fix double filter registration; add regression test; clean docs; add portfolio pack |
 | `3ce09b5` | 2026-11-20 | Previous green baseline (CI run 44786420133) |
@@ -362,7 +363,7 @@ docker compose up --build -d --wait
 - [ ] You can draw the filter chain on a whiteboard
 - [ ] You can explain the VirusTotal fail-open policy without hedging
 - [ ] You can list the Known Gaps without being prompted
-- [ ] You have the green CI run URL bookmarked: https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415
+- [ ] You have the green CI run URL bookmarked: https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853
 
 ---
 
