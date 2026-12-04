@@ -3,7 +3,7 @@
 **Project:** Secure File Transfer Gateway (SFTG)
 **Stack:** Java 21, Spring Boot 3, MySQL 8, React 19, Vite, Docker Compose, GitHub Actions
 **Repository:** [anupkumarsharma9705/Secure-File-Transfer-Gateway](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway)
-**Last verified:** 2026-12-03
+**Last verified:** 2026-12-04
 
 > **Rule for this document:** every number is measured or enforced by the repository.
 > If I did not measure something, it is listed under [Not measured](#not-measured--do-not-claim)
@@ -67,7 +67,7 @@ GET  /api/stats/global           GET  /api/stats/health
 | Filter-chain regression tests | **3** | `FilterChainRegistrationTest` |
 | Compose smoke assertions | **12/12** | `scripts/smoke-test.sh`, smoke job |
 | CI jobs on a `main` push | **7** | backend, contract, integration, frontend, Docker, smoke, quality gate |
-| Green baseline run | [run 44786420133](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/44786420133), commit `3ce09b5` | All jobs green before the self-audit changes |
+| Latest green CI run | [run 47270073415](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415), commit `1064744` | Full suite 127 tests, 0 skipped; all 7 jobs green |
 | Frontend unit tests | **0** (documented gap) | `package.json` has no test script |
 | Frontend production bundle | **613.35 kB** JS, **190.23 kB** gzip | `npm run build`, Vite warning over 500 kB |
 | In-process limiter cost | **62.27 ns/op** single-thread; **245.34 ns/op** under 4-thread same-key contention | [Benchmark method and raw output](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/blob/main/docs/benchmarks/README.md) |
@@ -76,7 +76,7 @@ GET  /api/stats/global           GET  /api/stats/health
 
 Every push to `main` runs seven jobs:
 
-1. **Backend Build & Test** - `mvn -B clean verify -Dtest='!AuthAndShareIntegrationTest'`, SpotBugs, PMD, Checkstyle, optional OWASP dependency check, TruffleHog.
+1. **Backend Build & Test** - `mvn -B clean verify -Dtest='!AuthAndShareIntegrationTest'` (118 tests, 0 skipped), SpotBugs, PMD, Checkstyle, optional OWASP dependency check, TruffleHog.
 2. **Backend Contract Tests** - `mvn -B test -Dtest=AuthContractTest`.
 3. **Backend Integration Tests** - `mvn -B test -Dtest=AuthAndShareIntegrationTest` against a MySQL service; a guard fails the job unless the Surefire report shows 9 tests, 0 failures, 0 errors, 0 skipped.
 4. **Frontend Build & Test** - `npm ci`, `npm run lint`, `npm run build`.
@@ -442,9 +442,10 @@ method, raw output, and the exact `javac`/`java` commands. The harness is
 - Workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - Actions: [CI Pipeline](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/workflows/ci.yml)
 - Smoke script: [`scripts/smoke-test.sh`](scripts/smoke-test.sh) (12 assertions)
+- Current green run (127 tests, 0 skips): [run 47270073415](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415), commit `1064744`
 - Green baseline before the self-audit changes: [run 44786420133](https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/44786420133), commit `3ce09b5`
 
-The full suite was verified locally with a clean `mvn verify` on 2026-12-03:
+The full suite was verified locally with a clean `mvn verify` on 2026-12-04:
 127 tests, 0 failures, 0 skips, 90.4% line coverage, 81.0% branch coverage, and the
 3/3 filter-chain regression test. The post-change CI run is linked from the Actions
 page.

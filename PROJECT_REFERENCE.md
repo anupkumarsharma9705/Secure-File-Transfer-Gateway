@@ -13,8 +13,8 @@ If it is not here, do not claim it.**
 | Repository | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway |
 | Stack | Java 21, Spring Boot 3.4.11, MySQL 8.0, React 19, Vite 8, Docker Compose, GitHub Actions |
 | License | Educational / portfolio demonstration |
-| Last verified commit | `87a7775` (2026-11-22) |
-| Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/45012286704 |
+| Last verified commit | `1064744` (2026-12-04) |
+| Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415 |
 
 ---
 
@@ -109,7 +109,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 ---
 
-## Test & Quality Evidence (Measured at `87a7775`)
+## Test & Quality Evidence (Measured at `1064744`)
 
 ### Backend
 ```text
@@ -154,7 +154,7 @@ Assertions cover:
 ### CI Pipeline (7 jobs on every `main` push)
 | Job | Command / Purpose |
 |---|---|
-| Backend Build & Test | `mvn -B clean verify -Dtest='!AuthAndShareIntegrationTest'` + SpotBugs + PMD + Checkstyle + OWASP (if key) + TruffleHog |
+| Backend Build & Test | `mvn -B clean verify -Dtest='!AuthAndShareIntegrationTest'` (118 tests, 0 skipped) + SpotBugs + PMD + Checkstyle + OWASP (if key) + TruffleHog |
 | Backend Contract Tests | `mvn -B test -Dtest=AuthContractTest` |
 | Backend Integration Tests | `mvn -B test -Dtest=AuthAndShareIntegrationTest` (MySQL service; guard fails unless 9 tests ran with 0 skipped) |
 | Frontend Build & Test | `npm ci && npm run lint && npm run build` |
@@ -343,6 +343,7 @@ docker compose up --build -d --wait
 
 | Commit | Date | Summary |
 |---|---|---|
+| `1064744` | 2026-12-04 | Run the 9 MySQL integration tests in CI; full suite 127/0 skipped; refresh coverage and docs |
 | `87a7775` | 2026-11-22 | Fix double filter registration; add regression test; clean docs; add portfolio pack |
 | `3ce09b5` | 2026-11-20 | Previous green baseline (CI run 44786420133) |
 | `bc5c4d1` | 2026-11-19 | Same-origin API proxy, TLS profile, 12-assertion smoke test |
@@ -361,7 +362,7 @@ docker compose up --build -d --wait
 - [ ] You can draw the filter chain on a whiteboard
 - [ ] You can explain the VirusTotal fail-open policy without hedging
 - [ ] You can list the Known Gaps without being prompted
-- [ ] You have the green CI run URL bookmarked: https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/45012286704
+- [ ] You have the green CI run URL bookmarked: https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47270073415
 
 ---
 
