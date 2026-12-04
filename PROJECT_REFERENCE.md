@@ -14,7 +14,7 @@ If it is not here, do not claim it.**
 | Stack | Java 21, Spring Boot 3.4.11, MySQL 8.0, React 19, Vite 8, Docker Compose, GitHub Actions |
 | License | Educational / portfolio demonstration |
 | Last verified commit | `d25d62a` (2026-12-04) |
-| Last green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853 |
+| Verified green CI run | https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway/actions/runs/47271224853 |
 
 ---
 
